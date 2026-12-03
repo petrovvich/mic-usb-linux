@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=mic-usb-linux
+Comment=USB microphone onboard processing settings
+Exec=mic-usb-linux-gui
+Icon=audio-input-microphone
+Categories=AudioVideo;Audio;
+Terminal=false

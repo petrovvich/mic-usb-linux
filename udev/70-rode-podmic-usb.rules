@@ -1,0 +1,2 @@
+# RØDE PodMic USB: let the logged-in user talk to the vendor HID interface (DSP control)
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="19f7", ATTRS{idProduct}=="004a", MODE="0660", TAG+="uaccess"
