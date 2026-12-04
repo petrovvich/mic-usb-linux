@@ -40,6 +40,8 @@ cp packaging/mic-usb-linux.desktop ~/.local/share/applications/
 
 ## The window
 
+<img src="docs/screenshot.png" alt="mic-usb-linux-gui in Advanced mode" width="420">
+
 `mic_usb_linux.gui` follows RØDE Central's page for this mic: input gain, mute, monitoring and high-pass filter on
 top, then **Off / Basic / Advanced**. Basic shows Depth, Sparkle and Punch; Advanced shows the Compressor,
 Noise Gate, Aural Exciter and Big Bottom, each with its own switch. It reads everything from the mic when
