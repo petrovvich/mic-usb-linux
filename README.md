@@ -12,7 +12,7 @@ computer shutdown), so they also apply on other computers and in any software.
 
 ## Requirements
 
-- Linux with hidraw (any modern kernel), Python 3.8+, no extra packages for the command line
+- Linux with hidraw (any modern kernel), Python 3.8+ with venv (`python3-venv` on Debian/Ubuntu)
 - for the window: GTK 3 with PyGObject (`python3-gi`, `gir1.2-gtk-3.0` on Debian/Ubuntu)
 - `amixer` (alsa-utils) for the input gain
 - optional: `numpy` and `parecord` for `tools/measure.py`
@@ -20,23 +20,25 @@ computer shutdown), so they also apply on other computers and in any software.
 ## Install
 
 ```sh
-# allow the logged-in user to talk to the mic's control interface
-sudo cp udev/70-rode-podmic-usb.rules /etc/udev/rules.d/
-sudo udevadm control --reload && sudo udevadm trigger --subsystem-match=hidraw
-
-# download RØDE's DSP encoder tables once (not shipped, see below)
-python3 -m mic_usb_linux fetch-tables
-
-# run from the checkout
-python3 -m mic_usb_linux status
-python3 -m mic_usb_linux.gui
-
-# or install the commands `mic-usb-linux` and `mic-usb-linux-gui`
-pipx install .            # or: pip install --user .
-
-# optional: menu entry for the window
-cp packaging/mic-usb-linux.desktop ~/.local/share/applications/
+git clone https://github.com/petrovvich/mic-usb-linux.git
+cd mic-usb-linux
+./install.sh
 ```
+
+The script installs for the current user and asks for `sudo` only to add the udev rule. It:
+
+1. adds `udev/70-rode-podmic-usb.rules`, which lets the logged-in user talk to the mic's control interface
+   (skipped when it is already installed; unplug and replug the mic once afterwards);
+2. creates a virtual environment in `~/.local/share/mic-usb-linux/venv` and installs the package there; the
+   environment uses the system PyGObject, so the window needs nothing extra;
+3. links the commands `mic-usb-linux` and `mic-usb-linux-gui` into `~/.local/bin`;
+4. adds the window to the application menu;
+5. downloads RØDE's DSP encoder tables once (not shipped, see [DSP tables](#dsp-tables)).
+
+Run it again after `git pull` to update. Options: `--no-tables` skips step 5, `--uninstall` removes everything
+the script installed (the settings stay in the microphone).
+
+Without installing, from the checkout: `python3 -m mic_usb_linux status`, `python3 -m mic_usb_linux.gui`.
 
 ## The window
 
